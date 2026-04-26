@@ -1,0 +1,105 @@
+
+1. What is SQL?
+SQL (Structured Query Language) is used to interact with relational databases to store, retrieve, update, and delete data.
+2. What is a Database?
+A database is an organized collection of data stored electronically for easy access and management.
+3. What is a Table?
+A table is a structure in a database that stores data in rows and columns.
+4. Difference between WHERE and HAVING
+WHERE filters rows before aggregation
+HAVING filters after GROUP BY (used with aggregate functions)
+5. What is a Primary Key?
+A Primary Key uniquely identifies each record in a table and cannot contain NULL values.
+6. What is a Foreign Key?
+A Foreign Key links one table to another and maintains referential integrity.
+7. What is a JOIN?
+JOIN is used to combine rows from two or more tables based on a related column.
+8. Types of JOIN
+INNER JOIN → matching records only
+LEFT JOIN → all from left + matched from right
+RIGHT JOIN → all from right + matched from left
+FULL JOIN → all records from both tables
+9. Difference between INNER JOIN and LEFT JOIN
+INNER JOIN returns only matching rows
+LEFT JOIN returns all rows from left even if no match
+10. What is GROUP BY?
+GROUP BY groups rows with same values and is used with aggregate functions.
+11. What is HAVING?
+HAVING is used to filter grouped results after GROUP BY.
+12. What is Aggregate Function?
+Functions that perform calculations on multiple rows: COUNT, SUM, AVG, MIN, MAX
+13. What is a Subquery?
+A query inside another query.
+14. Types of Subqueries
+Single row
+Multiple row
+Correlated subquery
+15. What is Correlated Subquery?
+A subquery that depends on the outer query and runs for each row.
+16. What is Index?
+Index improves query performance by speeding up data retrieval.
+17. What is Normalization?
+Process of organizing data to reduce redundancy and improve integrity.
+18. Types of Normal Forms
+1NF → no repeating groups
+2NF → remove partial dependency
+3NF → remove transitive dependency
+19. What is Denormalization?
+Adding redundancy to improve read performance.
+20. What is UNION vs UNION ALL
+UNION removes duplicates
+UNION ALL keeps duplicates (faster)
+21. Difference between DELETE, TRUNCATE, DROP
+DELETE → removes rows (can rollback)
+TRUNCATE → removes all rows (faster, no rollback)
+DROP → deletes table completely
+22. What is NULL?
+NULL represents missing or unknown value.
+23. Difference between COUNT(*) and COUNT(column)
+COUNT(*) → counts all rows
+COUNT(column) → ignores NULL values
+24. What is CASE WHEN?
+Used for conditional logic in SQL.
+Example:
+SQL
+SELECT name,
+CASE WHEN salary > 50000 THEN 'High'
+ELSE 'Low'
+END AS category
+FROM Employee;
+25. What is Window Function?
+Performs calculations across rows related to current row without grouping.
+Example:
+SQL
+SELECT salary,
+RANK() OVER (ORDER BY salary DESC)
+FROM Employee;
+26. What is ROW_NUMBER vs RANK vs DENSE_RANK
+ROW_NUMBER → unique numbers
+RANK → skips rank on ties
+DENSE_RANK → no gaps
+27. What is Self Join?
+Joining a table with itself.
+28. What is CTE (Common Table Expression)?
+Temporary result set used within a query.
+Example:
+SQL
+WITH temp AS (
+    SELECT * FROM Employee WHERE salary > 50000
+)
+SELECT * FROM temp;
+29. What is Stored Procedure?
+Precompiled SQL code stored in database for reuse.
+30. What is View?
+Virtual table based on query result.
+🔥 HOW TO USE THIS
+👉 Don’t just read — do this:
+Daily → 5 questions revise
+Say answers out loud
+Try to explain like interview
+🔥 BONUS (INTERVIEW TIP)
+If interviewer asks: 👉 “Explain JOIN”
+Say like this:
+“JOIN is used to combine data from multiple tables using a common key. Most used joins are INNER JOIN for matching data and LEFT JOIN when we need all records from left table even if right table has no match.”
+If you want next level: 👉 I’ll give REAL INTERVIEW QUESTIONS + ANSWERS (Mphasis / 40LPA level)
+Just say: “Give advanced SQL theory”
